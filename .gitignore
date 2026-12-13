@@ -1,0 +1,5 @@
+.DS_Store
+server/Secret.js
+server/.clasp.json
+*.app/
+icon-1024.png
