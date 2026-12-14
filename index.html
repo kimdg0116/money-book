@@ -8,8 +8,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="가계부">
-<meta name="theme-color" content="#e3eeff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#142039" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#e2eef2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101d22" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="icon" type="image/png" href="./icon-192.png">
@@ -22,8 +22,9 @@
     : 'width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover'; if (m.content !== v) m.content = v; };
   fit(); addEventListener('resize', fit); }
 try {                                                                  // 테마 색·화면 모드는 첫 화면부터
-  const c = localStorage.getItem('color'), t = localStorage.getItem('theme');
-  if (c && c !== 'blue') document.documentElement.dataset.color = c;
+  // 다른 앱과 같은 주소(github.io)라서 저장 이름을 따로 쓴다 (mb.color·mb.theme). 기본 색은 틸 민트
+  const c = localStorage.getItem('mb.color') || 'tealmint', t = localStorage.getItem('mb.theme');
+  if (c !== 'blue') document.documentElement.dataset.color = c;
   if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
 } catch (e) {}
 </script>
@@ -103,6 +104,10 @@ try {                                                                  // 테마
 :root[data-color="teal"] { --bg:#eef5f7; --bg-top:#e2eef2; --line:#d6e7ec; --acc:#0E7490; --deep:#0E7490; --soft:#e4f0f3; --badge:#1597B5; --toast:#0E7490; --bar:rgba(226,238,242,0.88); --bar-fg:#0E7490; --shadow:0 6px 22px rgba(14,116,144,0.1); }
 @media (prefers-color-scheme: dark) { :root[data-color="teal"]:not([data-theme="light"]) { --bg:#0e161a; --bg-top:#101d22; --card:#1a252c; --fg:#dfe9ef; --mute:#8ca1ad; --line:#284049; --acc:#4CC2DE; --deep:#4CC2DE; --soft:#213841; --badge:#4CC2DE; --toast:#0E7490; --bar:rgba(16,29,34,0.88); --bar-fg:#dfe9ef; --card-border:#223038; } }
 :root[data-color="teal"][data-theme="dark"] { --bg:#0e161a; --bg-top:#101d22; --card:#1a252c; --fg:#dfe9ef; --mute:#8ca1ad; --line:#284049; --acc:#4CC2DE; --deep:#4CC2DE; --soft:#213841; --badge:#4CC2DE; --toast:#0E7490; --bar:rgba(16,29,34,0.88); --bar-fg:#dfe9ef; --card-border:#223038; }
+/* 틸 민트 (가계부 기본, 2026-12-14): 틸 테마 + 민트. 민트는 수입·저축·늘어난 금액 */
+:root[data-color="tealmint"] { --bg:#eef5f7; --bg-top:#e2eef2; --line:#d6e7ec; --acc:#0E7490; --deep:#0E7490; --soft:#e4f0f3; --badge:#1597B5; --toast:#0E7490; --mint:#00806F; --mint-fill:#00A08C; --bar:rgba(226,238,242,0.88); --bar-fg:#0E7490; --shadow:0 6px 22px rgba(14,116,144,0.1); }
+@media (prefers-color-scheme: dark) { :root[data-color="tealmint"]:not([data-theme="light"]) { --bg:#0e161a; --bg-top:#101d22; --card:#1a252c; --fg:#dfe9ef; --mute:#8ca1ad; --line:#284049; --acc:#4CC2DE; --deep:#4CC2DE; --soft:#213841; --badge:#4CC2DE; --toast:#0E7490; --mint:#2BB8A5; --mint-fill:#2BB8A5; --bar:rgba(16,29,34,0.88); --bar-fg:#dfe9ef; --card-border:#223038; } }
+:root[data-color="tealmint"][data-theme="dark"] { --bg:#0e161a; --bg-top:#101d22; --card:#1a252c; --fg:#dfe9ef; --mute:#8ca1ad; --line:#284049; --acc:#4CC2DE; --deep:#4CC2DE; --soft:#213841; --badge:#4CC2DE; --toast:#0E7490; --mint:#2BB8A5; --mint-fill:#2BB8A5; --bar:rgba(16,29,34,0.88); --bar-fg:#dfe9ef; --card-border:#223038; }
 * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; touch-action:pan-x pan-y; }
 html { overscroll-behavior-y:none; touch-action:pan-x pan-y; -webkit-text-size-adjust:100%; text-size-adjust:100%; background:var(--bg); }
 body { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
@@ -112,7 +117,7 @@ input, textarea { -webkit-user-select:text; user-select:text; }
 @font-face { font-family:"SUIT Variable"; src:url(https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2.0.5/fonts/variable/woff2/SUIT-Variable.woff2) format("woff2-variations"); font-weight:100 900; font-display:block; }
 /* 화살표 글자는 시스템 글꼴로 (SUIT 의 화살표는 꺾쇠처럼 보인다) */
 @font-face { font-family:Arrows; src:local("-apple-system"), local("SF Pro Text"), local("Roboto"), local("Segoe UI"); unicode-range:U+2190-21FF; }
-:root { --gut:max(16px, calc((100vw - 400px) / 2)); --num:Oswald, "SUIT Variable", sans-serif; --font-body:Arrows, "SUIT Variable", "Apple SD Gothic Neo", sans-serif; }
+:root { --mint:var(--acc); --mint-fill:var(--acc); --gut:max(16px, calc((100vw - 400px) / 2)); --num:Oswald, "SUIT Variable", sans-serif; --font-body:Arrows, "SUIT Variable", "Apple SD Gothic Neo", sans-serif; }
 body { min-height:100dvh; margin:0; padding:calc(64px + env(safe-area-inset-top, 0px)) var(--gut) calc(150px + env(safe-area-inset-bottom, 0px));
   font:16px/1.5 var(--font-body); background:var(--bg); color:var(--fg); letter-spacing:-.01em; }
 button { font-family:inherit; cursor:pointer; color:inherit; }
@@ -162,7 +167,8 @@ input, select { font-family:inherit; }
 .big { font-family:var(--num); font-size:44px; font-weight:600; line-height:1.1; letter-spacing:0; }
 .big small, .mid small { margin-left:3px; font-family:var(--font-body); font-size:17px; font-weight:700; color:var(--mute); }
 .mid { font-family:var(--num); font-size:28px; font-weight:600; line-height:1.15; }
-.neg { color:var(--red) !important; } .pos { color:var(--acc); } .good { color:var(--acc); }
+.neg { color:var(--red) !important; } .pos { color:var(--mint); } .good { color:var(--mint) !important; }
+.bar.mint i { background:var(--mint-fill); }
 .note { margin:6px 0 0; font-size:14px; font-weight:600; color:var(--mute); }
 .note b { color:var(--fg); }
 .bar { height:8px; margin-top:14px; border-radius:4px; background:var(--soft); overflow:hidden; }
@@ -454,7 +460,7 @@ const PAGES = {
       : `<div class="card hero"><p class="lbl">${name} 쓴 돈 <span class="num" style="font-weight:500">${range(b.p)}</span></p><div class="big">${won(b.spend)}<small>원</small></div>
         <p class="note">한 달 예산을 정하면 남은 돈과 하루에 쓸 수 있는 돈을 보여 줘요</p><button type="button" class="ghost" data-act="settings">예산 정하기</button></div>`;
     const goal = set.goal > 0 ? `<div class="card"><div class="kv" style="padding-top:0"><span>이번 주기 저축</span><span><b>${won(b.save)}</b> / ${won(set.goal)}</span></div>
-        <div class="bar" style="margin-top:4px"><i style="width:${pct(b.save, set.goal)}%"></i></div>
+        <div class="bar mint" style="margin-top:4px"><i style="width:${pct(b.save, set.goal)}%"></i></div>
         <p class="note">${b.save >= set.goal ? '목표를 채웠어요' : `목표까지 <b class="num">${won(set.goal - b.save)}</b>원 남았어요`}</p></div>` : '';
     const nw = accs.length ? `<div class="card row" data-tab="assets" style="padding:14px 16px"><span class="t"><b>순자산</b><small>계좌 ${accs.length}개</small></span><span class="v num" style="font-size:20px">${sign(w.tot)}</span></div>` : '';
     const recent = C.live(S.tx).filter(t => t.kind !== 'adj' && t.date <= C.today()).sort((a, b) => b.date.localeCompare(a.date) || b.u - a.u).slice(0, 8);
@@ -796,23 +802,24 @@ const THEMES = ['system', 'light', 'dark'], THEME_ICON = {
 };
 // 테마 색: 도시메트리 캘린더와 같은 16가지
 const COLORS = [
+  { id: 'tealmint', name: '틸 민트 (기본)', dot: '#0E7490', dot2: '#00A08C', bar: ['#e2eef2', '#101d22'] },
   { id: 'blue', name: '파랑', dot: '#2e70ff', bar: ['#e3eeff', '#142039'] }, { id: 'sky', name: '스카이', dot: '#1A7FC8', bar: ['#e4f0f8', '#121c25'] },
   { id: 'navy', name: '네이비', dot: '#2B4C8C', bar: ['#e6eaf1', '#181b23'] }, { id: 'cobalt', name: '코발트', dot: '#1F55E0', bar: ['#e4ebfb', '#161a26'] },
   { id: 'mint', name: '민트', dot: '#00806F', bar: ['#e1f2ee', '#11211f'] }, { id: 'sage', name: '세이지', dot: '#4A7A6A', bar: ['#e9efed', '#181e1d'] },
-  { id: 'teal', name: '틸', dot: '#0E7490', bar: ['#e2eef2', '#101d22'] }, { id: 'lavender', name: '라벤더', dot: '#6B5BB5', bar: ['#edebf6', '#1b1924'] },
+  { id: 'lavender', name: '라벤더', dot: '#6B5BB5', bar: ['#edebf6', '#1b1924'] },
   { id: 'lilac', name: '라일락', dot: '#86529F', bar: ['#f0eaf3', '#1e1923'] }, { id: 'indigo', name: '인디고 라벤더', dot: '#4F45A6', bar: ['#eae9f4', '#1a1924'] },
   { id: 'coral', name: '코랄', dot: '#C04A36', bar: ['#f7e9e7', '#241717'] }, { id: 'apricot', name: '살구 코랄', dot: '#B5562B', bar: ['#f6ebe6', '#241915'] },
   { id: 'rose', name: '로즈 코랄', dot: '#BF4260', bar: ['#f7e8ec', '#24181c'] }, { id: 'charcoal', name: '차콜', dot: '#3F4650', bar: ['#e8e9ea', '#1c1d20'] },
   { id: 'bluegray', name: '블루 그레이', dot: '#41536B', bar: ['#e8eaed', '#1b1c20'] }, { id: 'warmgray', name: '웜 그레이', dot: '#504943', bar: ['#eae9e8', '#1e1c1d'] },
 ];
-let theme = THEMES.includes(localStorage.getItem('theme')) ? localStorage.getItem('theme') : 'system';
-let color = COLORS.some(c => c.id === localStorage.getItem('color')) ? localStorage.getItem('color') : 'blue';
-function setTheme(t) { theme = t; if (t === 'system') document.documentElement.removeAttribute('data-theme'); else document.documentElement.dataset.theme = t; localStorage.setItem('theme', t); }
+let theme = THEMES.includes(localStorage.getItem('mb.theme')) ? localStorage.getItem('mb.theme') : 'system';
+let color = COLORS.some(c => c.id === localStorage.getItem('mb.color')) ? localStorage.getItem('mb.color') : 'tealmint';
+function setTheme(t) { theme = t; if (t === 'system') document.documentElement.removeAttribute('data-theme'); else document.documentElement.dataset.theme = t; localStorage.setItem('mb.theme', t); }
 function setColor(id) {
   const c = COLORS.find(c => c.id === id) || COLORS[0]; color = c.id;
   if (c.id === 'blue') delete document.documentElement.dataset.color; else document.documentElement.dataset.color = c.id;
   document.querySelectorAll('meta[name="theme-color"]').forEach((m, k) => { m.content = c.bar[k]; });
-  localStorage.setItem('color', c.id);
+  localStorage.setItem('mb.color', c.id);
 }
 function setSheet() {
   let msg = '';
@@ -827,7 +834,7 @@ function setSheet() {
       const p = C.payPeriodOf(set, C.today()), np = C.payPeriod(set, p.y, p.m + 1);
       return head('설정')
         + `<div class="settings-row"><div><b>화면 모드</b><p>${{ system: '기기 설정에 맞춤', light: '밝게', dark: '어둡게' }[theme]}</p></div><button type="button" class="icon-btn" data-act="theme" aria-label="화면 모드 바꾸기">${THEME_ICON[theme]}</button></div>`
-        + `<div class="settings-row col"><div><b>테마 색</b><p>${c.name}</p></div><div class="swatches">${COLORS.map(x => `<button type="button" data-act="color" data-v="${x.id}" class="${x.id === color ? 'on' : ''}" style="--sw:${x.dot}" aria-label="${x.name}"></button>`).join('')}</div></div>`
+        + `<div class="settings-row col"><div><b>테마 색</b><p>${c.name}</p></div><div class="swatches">${COLORS.map(x => `<button type="button" data-act="color" data-v="${x.id}" class="${x.id === color ? 'on' : ''}" style="--sw:${x.dot2 ? `linear-gradient(135deg, ${x.dot} 50%, ${x.dot2} 50%)` : x.dot}" aria-label="${x.name}"></button>`).join('')}</div></div>`
         + `<div class="settings-row"><div><b>월급일</b><p>다음 월급일 ${mdw(np.from)}</p></div><input class="inp n mini" data-f="payDay" inputmode="numeric" value="${set.payDay}"></div>`
         + `<div class="settings-row col" style="padding-top:0;border-top:0"><p style="margin:0 0 6px;font-size:13px;color:var(--mute)">월급일이 주말·공휴일이면</p>${segH([['before', '앞 평일'], ['after', '뒤 평일'], ['', '그대로']], set.payShift, 'payShift')}</div>`
         + `<div class="settings-row"><div><b>한 달 예산</b><p>월급 주기마다 쓸 돈 (고정 지출 포함)</p></div><input class="inp n mini" style="width:130px" data-f="budget" inputmode="numeric" value="${set.budget ? won(set.budget) : ''}" placeholder="0"></div>`
