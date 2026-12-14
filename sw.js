@@ -1,5 +1,5 @@
 /* 가계부 - 오프라인 보관 (인터넷이 없어도 열리게). 글꼴은 fonts-v1 에 따로 오래 보관. 기록은 localStorage 에 있다 */
-var VERSION = "26.12.14-1";
+var VERSION = "26.12.14-2";
 var CACHE = "money-book-v" + VERSION;
 var CORE = ["./", "./index.html", "./core.js", "./manifest.webmanifest", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png"];
 
