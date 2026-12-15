@@ -326,7 +326,7 @@ footer { margin-top:28px; }
 <input type="file" id="fileBackup" accept=".json,application/json" hidden>
 
 <script>
-const APP_VERSION = '26.12.15-1';                                     // 올릴 때마다 version.json · sw.js 와 같이 올린다
+const APP_VERSION = '26.12.15-2';                                     // 올릴 때마다 version.json · sw.js 와 같이 올린다
 // 연동 서버 (server/Code.js 를 Apps Script 로 배포한 주소)
 const SYNC_URL = 'https://script.google.com/macros/s/AKfycbyCfVOG2x3PpV3wK1f51GJw23LL1OwCqd-wlkAzaiMETIFhaWAFxqN78A4M9tZqefHg/exec';
 const C = Core, $ = s => document.querySelector(s), V = $('#view');
@@ -552,7 +552,7 @@ const PAGES = {
   },
 
   inst() {
-    const t0 = C.today(), all = C.live(S.tx).filter(t => t.kind === 'out' && t.inst > 1).map(t => ({ t, s: C.instState(S, t, t0) }));
+    const t0 = C.today(), all = C.live(S.tx).filter(t => t.kind === 'out' && t.inst > 1 && (S.acc[t.acc] || {}).type === 'card').map(t => ({ t, s: C.instState(S, t, t0) }))   // 현금으로 낸 걸 달마다 나눈 것(통계용)은 갚을 돈이 아니라 뺌;
     const on = all.filter(x => x.s.left > 0).sort((a, b) => a.s.last.localeCompare(b.s.last)), done = all.filter(x => !x.s.left).sort((a, b) => b.s.last.localeCompare(a.s.last));
     if (!all.length) return `<div class="card empty"><p>할부 지출이 없어요</p><small>카드로 지출을 적을 때 할부 개월을 고르면 여기서 남은 회차를 볼 수 있어요</small></div>`;
     const left = on.reduce((a, x) => a + x.s.left, 0), monthly = on.reduce((a, x) => a + x.s.per, 0);
